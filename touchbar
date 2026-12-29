@@ -1,0 +1,77 @@
+#!/bin/sh
+# ---metadata---
+# @file touchbar
+# @description The one command for users: build, start, stop, demo and hooks of Touchbar Rheingold, from any folder.
+# @layer entry
+# @depends scripts/bundle.sh, Sources/TouchbarRheingold/main.swift (--quit, --demo, hooks), adr/0007-no-install.md
+# last-updated: 2026-12-29
+# last-model: claude-opus-5-6
+# last-change: create (TCH-06)
+# ---metadata---
+set -u
+
+root=$(cd "$(dirname "$0")" && pwd)
+app="$root/build/Touchbar Rheingold.app"
+bin="$app/Contents/MacOS/TouchbarRheingold"
+pidfile="${RHEINGOLD_TOUCHBAR_DIR:-$HOME/.rheingold/touchbar}/app.pid"
+
+usage() {
+  cat <<'TEXT'
+./touchbar build          build the app (again after an update)
+./touchbar start          show the bar
+./touchbar stop           quit the bar
+./touchbar demo [seconds] five made-up sessions on the Touch Bar, 4 seconds each
+./touchbar hooks [name]   print the entries that connect claude, codex or cursor
+TEXT
+}
+
+need_build() {
+  [ -x "$bin" ] && return
+  echo "Not built yet. Run: ./touchbar build"
+  exit 1
+}
+
+running() {
+  pid=$(cat "$pidfile" 2>/dev/null) || return 1
+  case "$pid" in ''|*[!0-9]*) return 1 ;; esac
+  ps -p "$pid" -o comm= 2>/dev/null | grep -q TouchbarRheingold
+}
+
+# The app quits itself; nothing is killed.
+stop() {
+  "$bin" --quit
+  n=0
+  while running; do
+    n=$((n + 1))
+    [ "$n" -gt 25 ] && { echo "The bar did not quit. Use Quit in the menu of the R in the menu bar."; exit 1; }
+    sleep 0.2
+  done
+}
+
+cmd=${1:-}
+[ "$#" -gt 0 ] && shift
+case "$cmd" in
+  build)
+    xcode-select -p >/dev/null 2>&1 || { echo "Swift is missing. Run: xcode-select --install"; exit 1; }
+    "$root/scripts/bundle.sh" && echo "Next: ./touchbar start" ;;
+  start)
+    need_build
+    if running; then echo "The bar is running already."; else open -g "$app" && echo "The bar is on."; fi ;;
+  stop)
+    need_build
+    if running; then stop && echo "The bar is off."; else echo "The bar is not running."; fi ;;
+  demo)
+    need_build
+    again=no
+    if running; then again=yes; stop; fi
+    "$bin" --demo "${1:-4}"
+    [ "$again" = no ] || open -g "$app" ;;
+  hooks)
+    need_build
+    "$bin" hooks "$@" ;;
+  ''|help|-h|--help)
+    usage ;;
+  *)
+    usage
+    exit 2 ;;
+esac

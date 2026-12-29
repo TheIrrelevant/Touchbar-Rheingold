@@ -1,0 +1,9 @@
+.build/
+build/
+docs/
+.swiftpm/
+.DS_Store
+*.log
+# Links to the settings of the user (ADR 0011), made by scripts/bundle.sh
+/settings.ini
+/icons
