@@ -3,9 +3,9 @@
 // @description `TouchbarRheingold --demo [seconds]`: the real bar with five made-up sessions on five models, each one in the bar for a few seconds, then it quits; reads and writes no session file. The same sessions fill the first rows of --render. Made for the README pictures.
 // @layer entry
 // @depends TouchbarCore (SessionSource, HostDetails, SessionRecord)
-// last-updated: 2026-12-29
+// last-updated: 2026-12-31
 // last-model: claude-opus-5-6
-// last-change: create (TCH-04 AC5)
+// last-change: Pi removed; earlier: create (TCH-04 AC5)
 // ---metadata---
 
 import Foundation
@@ -21,7 +21,7 @@ final class Demo: SessionSource {
         Case(host: .claude, model: "claude-opus-5-6", folder: "web-shop", phase: .working, effort: "high", used: 264_000, window: 1_000_000, fiveHour: 27, weekly: 33),
         Case(host: .codex, model: "gpt-6.3-astra", folder: "ios-app", phase: .waiting, effort: "medium", used: 91_000, window: 400_000, fiveHour: 64, weekly: 41),
         Case(host: .agy, model: "gemini-4-neon-high", folder: "data-pipeline", phase: .working, effort: "high", used: 512_000, window: 1_000_000, fiveHour: 12, weekly: 8),
-        Case(host: .pi, model: "deepseek/deepseek-v4.1", folder: "api-server", phase: .working, effort: "low", used: 38_000, window: 128_000, fiveHour: 88, weekly: 71),
+        Case(host: .codex, model: "deepseek/deepseek-v4.1", folder: "api-server", phase: .working, effort: "low", used: 38_000, window: 128_000, fiveHour: 88, weekly: 71),
         Case(host: .cursor, model: "moonshotai/kimi-k2.7", folder: "docs-site", phase: .idle, effort: "medium", used: 140_000, window: 256_000, fiveHour: 45, weekly: 19),
     ]
 

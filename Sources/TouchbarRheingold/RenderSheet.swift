@@ -3,9 +3,9 @@
 // @description `TouchbarRheingold --render <file.png>`: draws the real BarView into a picture without a Touch Bar, one row per case (each state, other sessions as keys, every model family), to check the drawing.
 // @layer entry
 // @depends TouchbarCore, TouchbarUI (BarView), BundleArt.swift
-// last-updated: 2026-12-29
+// last-updated: 2026-12-31
 // last-model: claude-opus-5-6
-// last-change: empty bar rows (TCH-05); earlier: cases of the session row (TCH-03)
+// last-change: Pi removed; earlier: empty bar rows (TCH-05); earlier: cases of the session row (TCH-03)
 // ---metadata---
 
 import AppKit
@@ -16,9 +16,9 @@ enum RenderSheet {
     static func run(_ args: [String]) -> Int32 {
         guard let i = args.firstIndex(of: "--render"), i + 1 < args.count else { return 2 }
         let families: [(HostId, String?)] = [
-            (.codex, "gpt-6.3-astra"), (.agy, "gemini-4-neon-high"), (.codex, "deepseek/deepseek-v4.1"), (.pi, "nvidia/nemotron-3-ultra:free"),
-            (.pi, "moonshotai/kimi-k2.7"), (.cursor, "composer-2.5"), (.cursor, "grok-4.7"), (.pi, "google/gemma-4"), (.pi, "qwen/qwen-4"),
-            (.pi, "z-ai/glm-5"), (.pi, "mistralai/devstral"), (.pi, "meta-llama/llama-4"), (.pi, "minimax/minimax-m3"), (.codex, nil),
+            (.codex, "gpt-6.3-astra"), (.agy, "gemini-4-neon-high"), (.codex, "deepseek/deepseek-v4.1"), (.codex, "nvidia/nemotron-3-ultra:free"),
+            (.codex, "moonshotai/kimi-k2.7"), (.cursor, "composer-2.5"), (.cursor, "grok-4.7"), (.codex, "google/gemma-4"), (.codex, "qwen/qwen-4"),
+            (.codex, "z-ai/glm-5"), (.codex, "mistralai/devstral"), (.codex, "meta-llama/llama-4"), (.codex, "minimax/minimax-m3"), (.codex, nil),
         ]
         let claude = "claude-opus-5-6"
         let states: [MascotState] = [.ready, .working, .needsYou, .done]

@@ -31,7 +31,7 @@ struct ContractV1Tests {
 
     @Test func unknownPhaseIsIdleAndOptionalsDefault() throws {
         let r = try #require(ContractV1.decode(json("""
-        {"v":1,"host":"pi","session":"s","cwd":"/","phase":"thinking","phaseSince":1,"turnStartedAt":null,"updatedAt":1}
+        {"v":1,"host":"cursor","session":"s","cwd":"/","phase":"thinking","phaseSince":1,"turnStartedAt":null,"updatedAt":1}
         """)))
         #expect(r.phase == .idle)
         #expect(r.child == false)
@@ -50,7 +50,8 @@ struct ContractV1Tests {
     }
 
     @Test func rejectsOtherVersionsAndHosts() {
-        #expect(ContractV1.decode(json(#"{"v":2,"host":"pi","session":"s","cwd":"/","phase":"idle","phaseSince":1,"updatedAt":1}"#)) == nil)
+        #expect(ContractV1.decode(json(#"{"v":1,"host":"pi","session":"s","cwd":"/","phase":"idle","phaseSince":1,"updatedAt":1}"#)) == nil, "a program the app no longer knows")
+        #expect(ContractV1.decode(json(#"{"v":2,"host":"cursor","session":"s","cwd":"/","phase":"idle","phaseSince":1,"updatedAt":1}"#)) == nil)
         #expect(ContractV1.decode(json(#"{"v":1,"host":"vim","session":"s","cwd":"/","phase":"idle","phaseSince":1,"updatedAt":1}"#)) == nil)
         #expect(ContractV1.decode(json("not json")) == nil)
     }

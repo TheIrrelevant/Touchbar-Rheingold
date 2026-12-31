@@ -3,9 +3,9 @@
 // @description The hook entries a user adds to Claude Code, Codex or Cursor so that they call this binary: the settings file of the program and the JSON for it. Text only, writes nothing.
 // @layer business
 // @depends Hook/HookEvent.swift, adr/0012-standalone-hook.md
-// last-updated: 2026-12-29
+// last-updated: 2026-12-31
 // last-model: claude-opus-5-6
-// last-change: create (TCH-05)
+// last-change: Pi removed; earlier: create (TCH-05)
 // ---metadata---
 
 import Foundation
@@ -34,7 +34,7 @@ public struct HookSnippet: Equatable, Sendable {
             let events = ["sessionStart", "beforeSubmitPrompt", "preToolUse", "postToolUse", "stop", "sessionEnd"]
             let hooks = Dictionary(uniqueKeysWithValues: events.map { ($0, [["command": command]]) })
             return HookSnippet(host: host, file: "~/.cursor/hooks.json", json: json(["version": 1, "hooks": hooks]), note: nil)
-        case .pi, .agy:
+        case .agy:
             return nil
         }
     }

@@ -39,7 +39,7 @@ struct SessionDirectoryTests {
         try "not json".write(to: sessions.appendingPathComponent("junk.json"), atomically: true, encoding: .utf8)
 
         let records = SessionDirectory(base: base).load().sorted { $0.session < $1.session }
-        #expect(records.map(\.session) == ["fixture-1", "fixture-2", "fixture-4", "pi-fixture-3"])
+        #expect(records.map(\.session) == ["fixture-1", "fixture-2", "fixture-4", "kid-fixture-3"])
         #expect(records[0].phase == .working)
         #expect(records[0].origin == Origin(bundleId: "com.todesktop.cursor", pids: [42, 7]))
         #expect(records[1].host == .codex)

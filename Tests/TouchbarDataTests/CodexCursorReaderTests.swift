@@ -1,11 +1,11 @@
 // ---metadata---
-// @file Tests/TouchbarDataTests/CodexPiReaderTests.swift
-// @description Codex, Pi and Cursor readers over hand-written fixtures: Codex rollout found by session id under the day folders, model from turn_context, input tokens and window from the last token_count with info, a single 30-day limit window (secondary null); Pi file found by cwd folder and id without "pi-", context = input + cacheRead + cacheWrite, window from models-store.json, no limits; Cursor context, model and start from a temp state.vscdb, the record's model as fallback.
+// @file Tests/TouchbarDataTests/CodexCursorReaderTests.swift
+// @description Codex and Cursor readers over hand-written fixtures: Codex rollout found by session id under the day folders, model from turn_context, input tokens and window from the last token_count with info, a single 30-day limit window (secondary null); Cursor context, model and start from a temp state.vscdb, the record's model as fallback.
 // @layer data
-// @depends TouchbarData (CodexReader, PiReader), Fixtures/codex, Fixtures/pi
-// last-updated: 2026-12-06
-// last-model: claude-opus-5-5
-// last-change: Cursor state database (ADR 0008 amendment 10)
+// @depends TouchbarData (CodexReader, CursorReader), Fixtures/codex
+// last-updated: 2026-12-31
+// last-model: claude-opus-5-6
+// last-change: Pi removed; earlier: Cursor state database (ADR 0008 amendment 10)
 // ---metadata---
 
 import Foundation
@@ -14,17 +14,16 @@ import Testing
 import TouchbarCore
 @testable import TouchbarData
 
-struct CodexPiReaderTests {
+struct CodexCursorReaderTests {
     private static let fixtures = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().appendingPathComponent("Fixtures")
 
-    /// A fake home with `.codex` / `.pi/agent` pointing at the fixtures.
+    /// A fake home with `.codex` pointing at the fixtures.
     private func home() throws -> URL {
         let fm = FileManager.default
         let h = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        try fm.createDirectory(at: h.appendingPathComponent(".pi"), withIntermediateDirectories: true)
+        try fm.createDirectory(at: h, withIntermediateDirectories: true)
         try fm.createSymbolicLink(at: h.appendingPathComponent(".codex"), withDestinationURL: Self.fixtures.appendingPathComponent("codex"))
-        try fm.createSymbolicLink(at: h.appendingPathComponent(".pi/agent"), withDestinationURL: Self.fixtures.appendingPathComponent("pi"))
         return h
     }
 
@@ -49,18 +48,6 @@ struct CodexPiReaderTests {
         let h = try home()
         defer { try? FileManager.default.removeItem(at: h) }
         #expect(CodexReader(home: h, now: { 0 }).details(for: record(.codex, "nope", cwd: "/x")) == nil)
-    }
-
-    @Test func piSession() throws {
-        let h = try home()
-        defer { try? FileManager.default.removeItem(at: h) }
-        let d = try #require(PiReader(home: h, now: { 7 }).details(for: record(.pi, "pi-sess-1", cwd: "/work/Repo")))
-        #expect(d.model == "nvidia/nemotron-3:free")
-        #expect(d.effort == "medium")
-        #expect(d.contextUsed == 1000)
-        #expect(d.contextWindow == 262_144)
-        #expect(d.limits.isEmpty)
-        #expect(d.startedAt == 1_700_000_000_000)
     }
 
     @Test func cursorModelFromTheRecordWithoutDatabase() {
@@ -93,9 +80,5 @@ struct CodexPiReaderTests {
         #expect(d.contextPercent == 16)
         #expect(d.startedAt == 1_700_000_000_000)
         #expect(CursorReader(dbPath: path, now: { 3 }).details(for: record(.cursor, "other", cwd: "/w")) == nil)
-    }
-
-    @Test func piFolderName() {
-        #expect(PiReader.folderName(cwd: "/Users/you/Repo") == "--Users-you-Repo--")
     }
 }

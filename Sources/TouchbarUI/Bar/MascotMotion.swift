@@ -1,11 +1,11 @@
 // ---metadata---
 // @file Sources/TouchbarUI/Bar/MascotMotion.swift
-// @description Motion for the pixel-art host marks (Codex, Cursor, Pi), mirroring the Claude mascot's four moods: quiet idle, a working loop, an attention shake and a one-shot done hop. Pure maths: host, state and seconds in the state give an offset and a squash; the mark itself is never redrawn as new poses.
+// @description Motion for the pixel-art host marks (Codex, Cursor), mirroring the Claude mascot's four moods: quiet idle, a working loop, an attention shake and a one-shot done hop. Pure maths: host, state and seconds in the state give an offset and a squash; the mark itself is never redrawn as new poses.
 // @layer frontend
 // @depends TouchbarCore (HostId, MascotState)
-// last-updated: 2026-12-10
-// last-model: claude-opus-5-5
-// last-change: agy shares the typing loop (ADR 0010; used only if agy art is added); earlier: create (slice 1e: give the other mascots their own motion)
+// last-updated: 2026-12-31
+// last-model: claude-opus-5-6
+// last-change: Pi removed; earlier: agy shares the typing loop (ADR 0010; used only if agy art is added); earlier: create (slice 1e: give the other mascots their own motion)
 // ---metadata---
 
 import Foundation
@@ -68,11 +68,6 @@ enum MascotMotion {
                 p.sx = 1 - 0.04 * h
                 p.sy = 1 + 0.04 * h
             }
-        case .pi:
-            // Steps side to side with a small hop on each step.
-            let step = Int(e * 3) % 4
-            p.dx = [0, 2, 0, -2][step]
-            p.dy = (e * 3).truncatingRemainder(dividingBy: 1) < 0.5 ? 1 : 0
         case .codex, .claude, .agy:
             // Busy typing: quick one-point bob with a slight lean back and forth.
             p.dy = Int(e * 8) % 2 == 0 ? 1 : 0

@@ -60,9 +60,9 @@ struct HookRecordTests {
 
     @Test("AC1: the child fixture comes out of the rules")
     func childFixture() throws {
-        let prompt = HookEvent(host: .pi, session: "pi-fixture-3", change: .prompt, cwd: "/work")
+        let prompt = HookEvent(host: .agy, session: "kid-fixture-3", change: .prompt, cwd: "/work")
         let first = HookRecord.next(nil, prompt, now: 1000, child: true) { nil }
-        let stop = HookEvent(host: .pi, session: "pi-fixture-3", change: .stop)
+        let stop = HookEvent(host: .agy, session: "kid-fixture-3", change: .stop)
         #expect(try written(HookRecord.next(first, stop, now: 5000) { nil }) == fixture("stopped-child.json"))
     }
 

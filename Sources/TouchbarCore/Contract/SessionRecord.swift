@@ -3,23 +3,22 @@
 // @description State contract v1 value types: host id, phase, origin and one session record (facts only, no derived mascot state).
 // @layer business
 // @depends ARCHITECTURE.md section 9, adr/0002-state-contract-v1.md
-// last-updated: 2026-12-10
-// last-model: claude-opus-5-5
-// last-change: host agy, display name Antigravity (ADR 0010); earlier: optional model (rheingold ADR 0015 amendment 1)
+// last-updated: 2026-12-31
+// last-model: claude-opus-5-6
+// last-change: Pi removed; earlier: host agy, display name Antigravity (ADR 0010); earlier: optional model (rheingold ADR 0015 amendment 1)
 // ---metadata---
 
 import Foundation
 
 /// Agent hosts, in the fixed slot order of the bar.
 public enum HostId: String, CaseIterable, Sendable {
-    case claude, codex, cursor, pi, agy
+    case claude, codex, cursor, agy
 
     public var displayName: String {
         switch self {
         case .claude: return "Claude Code"
         case .codex: return "Codex"
         case .cursor: return "Cursor"
-        case .pi: return "Pi"
         case .agy: return "Antigravity"
         }
     }

@@ -4,9 +4,9 @@ description: Touchbar Rheingold - macOS menu bar app (SwiftPM) that shows live A
 profile: A
 status: approved
 owner: maintainer
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 last-model: claude-opus-5-6
-last-change: rewritten for the standalone app (TCH-07)
+last-change: Pi removed; earlier: rewritten for the standalone app (TCH-07)
 depends: [adr/, contract/v1/README.md, AGENTS.md]
 ---
 
@@ -156,11 +156,11 @@ One type per file where it makes sense, PascalCase, a `//` metadata header (`@fi
 | `SessionSource` | `SessionDirectory`, `Demo` | `SessionDirectoryTests` |
 | `HostReader` | one per program in `Readers/` | session files written by hand in `Fixtures/` |
 
-`makeHostReaders()` in `Plugins.swift` is a static list, one line per program: claude, codex, pi, cursor, agy. Without its line a program keeps its state, its session shows only the folder.
+`makeHostReaders()` in `Plugins.swift` is a static list, one line per program: claude, codex, cursor, agy. Without its line a program keeps its state, its session shows only the folder.
 
 ## 9. State and data: the state contract v1
 
-- **Location:** `~/.rheingold/touchbar/v1/sessions/<host>.<session>.json`; `RHEINGOLD_TOUCHBAR_DIR` replaces the base folder. `<host>` is `claude`, `codex`, `cursor`, `pi` or `agy` (Antigravity); `<session>` is the session id reduced to `[A-Za-z0-9_-]`, 96 characters at most.
+- **Location:** `~/.rheingold/touchbar/v1/sessions/<host>.<session>.json`; `RHEINGOLD_TOUCHBAR_DIR` replaces the base folder. `<host>` is `claude`, `codex`, `cursor` or `agy` (Antigravity); `<session>` is the session id reduced to `[A-Za-z0-9_-]`, 96 characters at most.
 - **One writer per session:** the hook command of this app or the rheingold MCP server, not both (ADR 0006).
 - **Write:** the whole file, replaced atomically. The previous record is read first, to keep `turnStartedAt` and `phaseSince`.
 - **Versions:** `v1` in the path and `"v": 1` in the record. Inside v1 only optional fields are added; readers skip unknown fields and treat an unknown phase as `idle`.

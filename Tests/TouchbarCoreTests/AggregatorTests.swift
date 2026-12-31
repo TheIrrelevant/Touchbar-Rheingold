@@ -62,8 +62,8 @@ struct AggregatorTests {
 
     @Test func childrenNeverFocusWhenAdultsExist() throws {
         let s = Aggregator.summarize([
-            rec(.pi, "kid", phase: .working, updated: 1, child: true),
-            rec(.pi, "me", phase: .idle, updated: 9),
+            rec(.cursor, "kid", phase: .working, updated: 1, child: true),
+            rec(.cursor, "me", phase: .idle, updated: 9),
         ], now: now)
         let h = try #require(s.hosts.first)
         #expect(h.state == .ready)
@@ -72,11 +72,11 @@ struct AggregatorTests {
 
     @Test func fixedHostOrderAndStaleHostsDropped() {
         let s = Aggregator.summarize([
-            rec(.pi, "p", phase: .working),
+            rec(.cursor, "p", phase: .working),
             rec(.claude, "c", phase: .idle),
             rec(.codex, "x", phase: .working, updated: 13 * 3_600_000),
         ], now: now)
-        #expect(s.hosts.map(\.host) == [.claude, .pi])
+        #expect(s.hosts.map(\.host) == [.claude, .cursor])
         #expect(s.mostUrgent == .working)
     }
 

@@ -4,9 +4,9 @@ description: The app lives in its own public repo and works without the rheingol
 status: approved
 date: 2026-12-29
 owner: maintainer
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 last-model: claude-opus-5-6
-last-change: shortened to what holds for this repo (TCH-07)
+last-change: Pi removed; earlier: shortened to what holds for this repo (TCH-07)
 depends: [../ARCHITECTURE.md]
 ---
 
@@ -25,4 +25,4 @@ The app began as a package of the rheingold MCP server, which wrote its records 
 ## Consequences
 
 - A change of the contract has to be made in both writers; inside v1 only optional fields are added (ADR 0002).
-- Pi and Antigravity are recorded only by the rheingold server so far.
+- Antigravity is recorded only by the rheingold server so far.

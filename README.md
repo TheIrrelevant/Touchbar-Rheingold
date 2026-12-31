@@ -68,7 +68,7 @@ The R in the menu bar has a menu "Connect hooks" that copies the entries for you
 
 New sessions show up from then on. A prompt also starts the bar when it is not running, and without a session it quits by itself after 10 minutes. The entries hold the path of the app: after moving it, copy them again.
 
-If you use the [Rheingold](https://github.com/TheIrrelevant/Rheingold-MCP-System) MCP server, it already records your sessions, also those of Pi and Antigravity. Use one of the two, not both.
+If you use the [Rheingold](https://github.com/TheIrrelevant/Rheingold-MCP-System) MCP server, it already records your sessions, also those of Antigravity. Use one of the two, not both.
 
 ### All commands
 

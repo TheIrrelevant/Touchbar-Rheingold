@@ -4,9 +4,9 @@ description: Model, context and plan usage come from the session files the progr
 status: approved
 date: 2026-12-06
 owner: maintainer
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 last-model: claude-opus-5-6
-last-change: shortened to what holds for this repo (TCH-07)
+last-change: Pi removed; earlier: shortened to what holds for this repo (TCH-07)
 depends: [../ARCHITECTURE.md]
 ---
 
@@ -30,7 +30,6 @@ Option 2: the port `HostReader` in Core, one reader per program in Data `Readers
 |---|---|---|
 | Claude Code | session transcript; `~/.claude/usage-snapshot.json` | model, effort, context; plan usage |
 | Codex | session file under `~/.codex/sessions` | model, effort, context with its window, plan usage |
-| Pi | session file and model list under `~/.pi/agent` | model, effort, context with its window |
 | Cursor | its state database, read only, four fields of one session by key | model, context with its window |
 | Antigravity | session log; usage file of the rheingold server | model, effort, context; plan usage |
 
